@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the dimension-$d$ Torpedo Game, the referee chooses the triple $(x,z,q)$ uniformly from $\\mathbb{Z}_d^2\\times Q_d$, where $Q_d=\\{\\infty\\}\\cup\\mathbb{Z}_d$ and $\\infty$ is a separate symbol. Alice sees $(x,z)$ and sends one message $j\\in\\mathbb{Z}_d$. Bob sees $j$ and $q$ and returns $c\\in\\mathbb{Z}_d$.",
+      "id": "referee-and-one-dit-protocol",
+      "lean_fragment": "noncomputable def TorpedoGamePerfectClassical.winProb {d : ℕ} [NeZero d] {n : ℕ}\n    (μ : Fin n → ℝ) (e : Fin n → ZMod d → ZMod d → ZMod d → ℝ)\n    (f : Fin n → ZMod d → Option (ZMod d) → ZMod d → ℝ) : ℝ :=\n  1 / ((d : ℝ) ^ 2 * (d + 1)) *\n    ∑ x : ZMod d, ∑ z : ZMod d, ∑ q : Option (ZMod d), ∑ l : Fin n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "They win when $c\\ne L(q,x,z)$, where\n\n$$\nL(q,x,z)=\n\\begin{cases}\nx & q=\\infty,\\\\\nqx-z & q\\in\\mathbb{Z}_d.\n\\end{cases}\n$$",
+      "id": "winning-relation",
+      "lean_fragment": "def TorpedoGamePerfectClassical.label {d : ℕ} : Option (ZMod d) → ZMod d → ZMod d → ZMod d\n  | none, x, _ => x\n  | some q, x, z => q * x - z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All arithmetic in $L$ is in the residue ring $\\mathbb{Z}/d\\mathbb{Z}$. The shared seed is independent of the referee’s triple. For each $\\lambda,x,z$, $E_\\lambda(\\cdot\\mid x,z)$ is a probability distribution on $\\mathbb{Z}_d$, and for each $\\lambda,j,q$, $D_\\lambda(\\cdot\\mid j,q)$ is a probability distribution on $\\mathbb{Z}_d$.",
+      "id": "seed-and-conditional-probability-laws",
+      "lean_fragment": "def TorpedoGamePerfectClassical.classicalValues (d : ℕ) [NeZero d] : Set ℝ :=\n  {v | ∃ (n : ℕ) (μ : Fin n → ℝ) (e : Fin n → ZMod d → ZMod d → ZMod d → ℝ)\n      (f : Fin n → ZMod d → Option (ZMod d) → ZMod d → ℝ),\n      μ ∈ stdSimplex ℝ (Fin n) ∧ (∀ l x z, e l x z ∈ stdSimplex ℝ (ZMod d)) ∧\n        (∀ l j q, f l j q ∈ stdSimplex ℝ (ZMod d)) ∧\n        TorpedoGamePerfectClassical.winProb μ e f = v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a classical strategy with shared seed $\\lambda$ drawn from a distribution $\\mu$ on a finite set $\\Lambda$, write $E_\\lambda(j\\mid x,z)$ for the encoding probabilities and $D_\\lambda(c\\mid j,q)$ for the decoding probabilities. The winning probability is\n\n$$\nP_d(\\mu,E,D)=\\frac{1}{d^2(d+1)}\n\\sum_{x,z\\in\\mathbb{Z}_d}\\sum_{q\\in Q_d}\\sum_{\\lambda\\in\\Lambda}\\mu(\\lambda)\n\\sum_{j\\in\\mathbb{Z}_d}E_\\lambda(j\\mid x,z)\n\\sum_{\\substack{c\\in\\mathbb{Z}_d\\\\ c\\ne L(q,x,z)}}D_\\lambda(c\\mid j,q).\n$$",
+      "id": "average-winning-probability",
+      "lean_fragment": "  1 / ((d : ℝ) ^ 2 * (d + 1)) *\n    ∑ x : ZMod d, ∑ z : ZMod d, ∑ q : Option (ZMod d), ∑ l : Fin n,\n      μ l * ∑ j : ZMod d, e l x z j *\n        ∑ c ∈ univ.filter (fun c => c ≠ TorpedoGamePerfectClassical.label q x z), f l j q c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\theta_d^{\\mathrm C}$ be the maximum winning probability over these strategies. The conjecture is\n\n$$\n\\theta_d^{\\mathrm C}=1 \\qquad\\text{for every integer }d\\ge5.\n$$",
+      "id": "greatest-value-one-from-dimension-five",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) [NeZero d], 5 ≤ d → IsGreatest (TorpedoGamePerfectClassical.classicalValues d) 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-feddbf318d812c91d4e96989f8f11dca0c833c6f",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the full conjecture as a greatest-element statement about attainable probabilities. It models the referee’s uniform triple, the two branches of the winning relation, and stochastic one-dit strategies with a finite shared seed.",
+      "credit": "Pierre-Emmanuel Emeriau, Mark Howard and Shane Mansfield posed the conjecture as Eq. (11) of arXiv:2007.15643v2 and reported perfect classical strategies for dimensions five through twenty-three. The full Lean result is credited to the fixed TrureTuring declaration TorpedoGamePerfectClassical.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The Torpedo Game asks how well Alice and Bob can avoid a forbidden residue when Alice has only one classical dit to communicate. The original paper exhibits a quantum advantage in small dimensions and asks whether the standard classical game can be won perfectly in every dimension from five onward.",
+      "statement": "In the dimension-$d$ Torpedo Game, the referee chooses the triple $(x,z,q)$ uniformly from $\\mathbb{Z}_d^2\\times Q_d$, where $Q_d=\\{\\infty\\}\\cup\\mathbb{Z}_d$ and $\\infty$ is a separate symbol. Alice sees $(x,z)$ and sends one message $j\\in\\mathbb{Z}_d$. Bob sees $j$ and $q$ and returns $c\\in\\mathbb{Z}_d$. They win when $c\\ne L(q,x,z)$, where\n\n$$\nL(q,x,z)=\n\\begin{cases}\nx & q=\\infty,\\\\\nqx-z & q\\in\\mathbb{Z}_d.\n\\end{cases}\n$$\n\nFor a classical strategy with shared seed $\\lambda$ drawn from a distribution $\\mu$ on a finite set $\\Lambda$, write $E_\\lambda(j\\mid x,z)$ for the encoding probabilities and $D_\\lambda(c\\mid j,q)$ for the decoding probabilities. The winning probability is\n\n$$\nP_d(\\mu,E,D)=\\frac{1}{d^2(d+1)}\n\\sum_{x,z\\in\\mathbb{Z}_d}\\sum_{q\\in Q_d}\\sum_{\\lambda\\in\\Lambda}\\mu(\\lambda)\n\\sum_{j\\in\\mathbb{Z}_d}E_\\lambda(j\\mid x,z)\n\\sum_{\\substack{c\\in\\mathbb{Z}_d\\\\ c\\ne L(q,x,z)}}D_\\lambda(c\\mid j,q).\n$$\n\nLet $\\theta_d^{\\mathrm C}$ be the maximum winning probability over these strategies. The conjecture is\n\n$$\n\\theta_d^{\\mathrm C}=1 \\qquad\\text{for every integer }d\\ge5.\n$$",
+      "title": "The Torpedo Game conjecture on perfect classical strategies for all dimensions at least five"
+    },
+    "zh": {
+      "contribution": "冻结命题以可达获胜概率集合的最大元表述猜想，形式化了裁判三元组的均匀分布、胜出关系的两个分支，以及使用有限共享随机源的单符号随机编码和解码。",
+      "credit": "Pierre-Emmanuel Emeriau、Mark Howard 与 Shane Mansfield 在 arXiv:2007.15643v2 式 (11) 提出猜想，并报告维数五至二十三的完美经典策略。全范围的 Lean 解答归于固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 中 TrureTuring 的 TorpedoGamePerfectClassical.result。",
+      "motivation": "鱼雷游戏中，Alice 只能发送一个取值于模 d 剩余类的经典符号，双方需协作避开由裁判输入和提问确定的禁答。论文展示了低维的量子优势，并猜想维数从五开始时标准游戏都可由经典策略完美获胜。",
+      "statement": "在 $d$ 维鱼雷游戏中，裁判从 $\\mathbb{Z}_d^2\\times Q_d$ 均匀抽取三元组 $(x,z,q)$，其中 $Q_d=\\{\\infty\\}\\cup\\mathbb{Z}_d$，$\\infty$ 是一个额外符号。Alice 看到 $(x,z)$ 后发送一条取值为 $j\\in\\mathbb{Z}_d$ 的消息。Bob 看到 $j$ 和 $q$ 后给出回答 $c\\in\\mathbb{Z}_d$。当 $c\\ne L(q,x,z)$ 时两人获胜，其中\n\n$$\nL(q,x,z)=\n\\begin{cases}\nx & q=\\infty,\\\\\nqx-z & q\\in\\mathbb{Z}_d.\n\\end{cases}\n$$\n\n在经典策略中，共享随机变量 $\\lambda$ 按分布 $\\mu$ 从有限集合 $\\Lambda$ 中抽取。记 $E_\\lambda(j\\mid x,z)$ 为编码概率，$D_\\lambda(c\\mid j,q)$ 为解码概率。获胜概率为\n\n$$\nP_d(\\mu,E,D)=\\frac{1}{d^2(d+1)}\n\\sum_{x,z\\in\\mathbb{Z}_d}\\sum_{q\\in Q_d}\\sum_{\\lambda\\in\\Lambda}\\mu(\\lambda)\n\\sum_{j\\in\\mathbb{Z}_d}E_\\lambda(j\\mid x,z)\n\\sum_{\\substack{c\\in\\mathbb{Z}_d\\\\ c\\ne L(q,x,z)}}D_\\lambda(c\\mid j,q).\n$$\n\n令 $\\theta_d^{\\mathrm C}$ 为这类策略可达到的最大获胜概率。猜想断言\n\n$$\n\\theta_d^{\\mathrm C}=1 \\qquad(d\\in\\mathbb{N},\\ d\\ge5).\n$$",
+      "title": "鱼雷游戏猜想：维数至少为五时的完美经典策略"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-185008-F0D4-TorpedoGamePerfectClassical",
+  "review_scope": {
+    "boundary_cases": "Dimension five is included and appears in Fig. 9. The positive lower bound makes the referee normalization nonzero. The none question is counted separately from all residues, including the zero question.",
+    "correspondence": {
+      "conclusion": "For each admissible dimension, IsGreatest asserts that one belongs to the set of attainable winning probabilities and every member of that set is at most one.",
+      "correspondence": "The two branches of Eq. (2) identify the excluded residue. Summing Eq. (7) over the winning answers and averaging as in Eq. (8) gives winProb after averaging over the shared seed. IsGreatest expresses the maximum of Eq. (8) at the value conjectured in Eq. (11).",
+      "definitions": "The residue ring, one-dit message, tagged question set, forbidden answer and weighted win probability are realized by ZMod, Option, label and winProb. The finite seed and all probability rows of the encodings and decodings form standard simplices.",
+      "hypotheses": "The dimension is a natural number at least five, which covers the corresponding integer range and ensures NeZero. The referee triple is uniform. The shared seed is independent of the triple and the encoding and decoding obey the information available to Alice and Bob.",
+      "reviewer": "site-review-YjCjYETSjyOFx74f9LWN0X2w3EYv9aaSNdv1c0fTfOY",
+      "scope": "This target concerns the standard Torpedo Game in all integer dimensions from five onward, including composite dimensions. The modified winning relation with an extra input in §V defines a separate question.",
+      "source_statement": "The conjecture in arXiv:2007.15643v2, §III.B.b, Eq. (11), states that the standard Torpedo Game has classical value one in every dimension at least five. Section V expressly restates the universal dimension range and refers back to Eq. (2)."
+    },
+    "dependencies": "The target uses Mathlib ZMod, finite sums, stdSimplex and IsGreatest. Its definitions are internal to the frozen file. The TrureTuring declaration supplies the proof through a separate pinned solution import.",
+    "domains": "The referee samples two elements of ZMod d and an element of Option (ZMod d). A message and a reply are each in ZMod d, and seed weights and conditional probabilities are real-valued.",
+    "nonvacuity": "For every allowed dimension a one-element seed with mass one and constant deterministic encoding and decoding specifies an admissible strategy. The empty seed has no normalized distribution.",
+    "preparer": "site-publication-feddbf318d812c91d4e96989f8f11dca0c833c6f",
+    "reviewer": "site-review-YjCjYETSjyOFx74f9LWN0X2w3EYv9aaSNdv1c0fTfOY",
+    "source_sha256": "c94562401c6025a3f9b672d952b54e5ac2ee0ae125d4638cdf7a5148fb8277f8",
+    "target_digest": "c688e053f393dea6f05d5b594f043d3538e9318f2a9ede16c2b09e13d19d7486"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pierre-Emmanuel Emeriau",
+      "Mark Howard",
+      "Shane Mansfield"
+    ],
+    "locator": "§III.B.b, pp. 7–8, Conjecture, Eq. (11) on p. 8. The conjecture is restated in §V, p. 11.",
+    "path": "README.md",
+    "prior_credit": "Emeriau, Howard and Mansfield posed Eq. (11) in the cited preprint, reported perfect classical strategies for dimensions 5 through 23 and illustrated the dimension-five case in Fig. 9. TrureTuring subsequently formalized the full conjecture in D5.S3.Quantum.Information.TorpedoGamePerfectClassical.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "feddbf318d812c91d4e96989f8f11dca0c833c6f",
+    "sha256": "c94562401c6025a3f9b672d952b54e5ac2ee0ae125d4638cdf7a5148fb8277f8"
+  },
+  "source_digest": "c94562401c6025a3f9b672d952b54e5ac2ee0ae125d4638cdf7a5148fb8277f8",
+  "sources": {
+    "README.md": {
+      "sha256": "c94562401c6025a3f9b672d952b54e5ac2ee0ae125d4638cdf7a5148fb8277f8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.ZMod.Basic\nimport Mathlib.Analysis.Convex.StdSimplex\n\nopen Finset\n\n/-- The forbidden answer for a question in the dimension-d Torpedo Game. -/\ndef TorpedoGamePerfectClassical.label {d : ℕ} : Option (ZMod d) → ZMod d → ZMod d → ZMod d\n  | none, x, _ => x\n  | some q, x, z => q * x - z\n\n/-- The winning probability with uniform referee inputs and finite shared randomness. -/\nnoncomputable def TorpedoGamePerfectClassical.winProb {d : ℕ} [NeZero d] {n : ℕ}\n    (μ : Fin n → ℝ) (e : Fin n → ZMod d → ZMod d → ZMod d → ℝ)\n    (f : Fin n → ZMod d → Option (ZMod d) → ZMod d → ℝ) : ℝ :=\n  1 / ((d : ℝ) ^ 2 * (d + 1)) *\n    ∑ x : ZMod d, ∑ z : ZMod d, ∑ q : Option (ZMod d), ∑ l : Fin n,\n      μ l * ∑ j : ZMod d, e l x z j *\n        ∑ c ∈ univ.filter (fun c => c ≠ TorpedoGamePerfectClassical.label q x z), f l j q c\n\n/-- The winning probabilities attainable by classical one-dit strategies. -/\ndef TorpedoGamePerfectClassical.classicalValues (d : ℕ) [NeZero d] : Set ℝ :=\n  {v | ∃ (n : ℕ) (μ : Fin n → ℝ) (e : Fin n → ZMod d → ZMod d → ZMod d → ℝ)\n      (f : Fin n → ZMod d → Option (ZMod d) → ZMod d → ℝ),\n      μ ∈ stdSimplex ℝ (Fin n) ∧ (∀ l x z, e l x z ∈ stdSimplex ℝ (ZMod d)) ∧\n        (∀ l j q, f l j q ∈ stdSimplex ℝ (ZMod d)) ∧\n        TorpedoGamePerfectClassical.winProb μ e f = v}\n\n/-- Emeriau, Howard and Mansfield, arXiv:2007.15643v2, Eq. (11). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) [NeZero d], 5 ≤ d → IsGreatest (TorpedoGamePerfectClassical.classicalValues d) 1\n",
+    "state": "preparing",
+    "target_digest": "c688e053f393dea6f05d5b594f043d3538e9318f2a9ede16c2b09e13d19d7486"
+  },
+  "target_id": "proposition"
+}
