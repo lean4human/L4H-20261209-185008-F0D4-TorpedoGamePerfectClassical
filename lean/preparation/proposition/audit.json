@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two possible constructor shapes distinguish the infinity question from the finite question zero. Composite d uses the same residue-ring and question types.",
+      "clause": "referee-and-one-dit-protocol",
+      "conclusion": "The Lean strategy has the information pattern and one-dit communication of Fig. 3, and the three outer sums represent the uniformly sampled referee triple.",
+      "definitions": "ZMod d gives the input, message and reply alphabets. Option (ZMod d) gives the tagged question alphabet with none for infinity and some q for a finite question.",
+      "dependencies": "The argument uses the cardinality of ZMod d at nonzero d, adding one question via Option and placing no field structure on ZMod d.",
+      "hypotheses": "Alice’s probabilities have arguments for her seed and her two input dits. Bob’s probabilities have arguments for the same seed, Alice’s dit and the referee’s question.",
+      "nonvacuity": "For each dimension at least five the alphabets contain zero, and the question set contains the infinity question, so a referee triple and a one-dit message are available.",
+      "quantifiers": "For each dimension the referee ranges over every ordered pair of residues and each of the d plus one question symbols, with the same probability for each triple.",
+      "scope_and_credit": "The input and message domains come from Fig. 3 and §I.C, p. 3. The uniform referee law comes from the paragraph preceding Eq. (8), p. 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite cases q equal to zero and one exclude minus z and x minus z respectively. The infinity case excludes x for every z.",
+      "clause": "winning-relation",
+      "conclusion": "The filtered reply sum in winProb uses c ≠ label q x z and thus counts precisely the winning answers in Eq. (2).",
+      "definitions": "The label function reduces to x at none and to q times x minus z at some q, exactly the two cases in the frozen display.",
+      "dependencies": "The case split uses Option constructors and the residue-ring operations of ZMod. The reply sum uses decidable inequality on the finite reply alphabet.",
+      "hypotheses": "All arithmetic in the finite branch takes place in ZMod d, as specified in the frozen assumptions. The infinity question is a separate constructor.",
+      "nonvacuity": "Each question excludes exactly one residue. For d at least five the reply alphabet therefore contains other residues.",
+      "quantifiers": "For every referee triple and each possible reply c, the winning event is membership in the complement of the single residue selected by the question.",
+      "scope_and_credit": "The forbidden labels and direction come from Emeriau, Howard and Mansfield, §I.C, p. 3, Eq. (2), with the same standard winning conditions recalled in §V.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-point seed includes deterministic strategies as point-mass rows. The normalization prevents an empty Fin n from providing a witness.",
+      "clause": "seed-and-conditional-probability-laws",
+      "conclusion": "A value is admitted to classicalValues precisely when a finite shared-randomness strategy with normalized stochastic rows has that winning probability.",
+      "definitions": "Fin n indexes the finite seed and the three stdSimplex conditions encode nonnegativity and total mass one for the seed and for every conditional probability row.",
+      "dependencies": "The encoding and decoding rows use Mathlib’s real standard simplex on a finite residue alphabet. Any finite seed alphabet can be indexed by a Fin type.",
+      "hypotheses": "The seed weights μ l have a seed index alone, so the same distribution is used for each referee triple. Encoder and decoder rows depend on their respective local data conditional on the seed.",
+      "nonvacuity": "Choosing one seed and putting probability one on the zero residue in all encoder and decoder rows gives valid simplex witnesses throughout the dimension range.",
+      "quantifiers": "Each attainable value has an existential finite seed size and joint choice of seed weights, encoder and decoder. The probability-row conditions hold for every seed and applicable local input.",
+      "scope_and_credit": "Section III.B, pp. 6–7, gives the stochastic laws and discusses shared randomness. Finitely many full deterministic encoder and decoder tables suffice to represent all mixtures on these finite alphabets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every finite question is represented once and the infinity term is also present. For every allowed dimension the normalization denominator is strictly positive.",
+      "clause": "average-winning-probability",
+      "conclusion": "Conditional on a seed, the inner message sum is the composition in Eq. (7). The reply sum and outer uniform average give the winning probability used in Eq. (8).",
+      "definitions": "For each triple the product of a seed weight, an encoding probability and a decoding probability is the weight of that seed, message and reply.",
+      "dependencies": "The filtered finite sum ranges over replies satisfying the predicate of the preceding clause. Its normalization uses the referee product cardinality and real division.",
+      "hypotheses": "The denominator is the product of two d-element residue alphabets and the d plus one question symbols. Seed and strategy rows have unit mass.",
+      "nonvacuity": "With a point-mass seed, the formula evaluates the corresponding ordinary stochastic strategy. Point-mass encoding and decoding rows further give the fraction of winning triples for a fixed deterministic pair.",
+      "quantifiers": "The average sums all referee triples, all finite seed values, all message dits, and all replies satisfying the winning relation for that triple.",
+      "scope_and_credit": "Equation (7) is the no-mixing product rule for empirical behaviour and Eq. (8) averages the winning event on p. 7. The same page allows the convex mixtures encoded by μ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension five is included and the theorem ranges over every larger integer, with no primality assumption. The original text illustrates d equal to five in Fig. 9.",
+      "clause": "greatest-value-one-from-dimension-five",
+      "conclusion": "At each allowed dimension some strategy attains probability one, and every classical strategy in the stated model has probability at most one.",
+      "definitions": "IsGreatest of the attainable-probability set at one is membership of one together with an upper bound of every member by one.",
+      "dependencies": "The maximum is represented directly by IsGreatest on classicalValues. The solution imports the fixed upstream result whose claim unfolds to this proposition.",
+      "hypotheses": "The dimension bound implies d is nonzero. All quantified probabilities in the comparison belong to the full stochastic one-dit model with finite shared randomness.",
+      "nonvacuity": "The strategy set has constant strategies for every admissible d. The membership part of IsGreatest requires a strategy actually attaining one.",
+      "quantifiers": "For every natural dimension d, the instance NeZero d together with the condition 5 ≤ d ranges over exactly the integer dimensions of the conjecture.",
+      "scope_and_credit": "The universal equality is Eq. (11), p. 8, and the all-dimension range is explicit in §V, p. 11. The paper reports dimensions five through twenty-three and TrureTuring supplies the full formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "29c52883427ed9d000399eb329f8663c1224796657a932851f2a5b80fd7a5502",
+  "repository": "lean4human/L4H-20261209-185008-F0D4-TorpedoGamePerfectClassical",
+  "reviewer_operation": "site-review-YjCjYETSjyOFx74f9LWN0X2w3EYv9aaSNdv1c0fTfOY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions account for the referee distribution, residue domains, communication pattern, winning predicate, finite shared randomness, stochastic rows, winning probability and complete universal maximum assertion. Each clause has an exact README excerpt and an exact Target.lean fragment. Figure 3 and Eqs. (2), (7), (8) and (11), together with the shared-randomness paragraph and §V, cover the full standard-game conjecture. The modified-game question in §V has a different input and winning relation and is recorded separately.",
+  "source_digest": "c94562401c6025a3f9b672d952b54e5ac2ee0ae125d4638cdf7a5148fb8277f8",
+  "target_id": "proposition"
+}
