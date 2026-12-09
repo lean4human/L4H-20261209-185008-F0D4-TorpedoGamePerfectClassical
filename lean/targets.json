@@ -24,6 +24,30 @@
           "value": "该猜想确定了鱼雷游戏中一个维数范围，在此范围内只需传送一个经典 d 值符号即可达到理论上最高的获胜概率。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension five is included and appears in Fig. 9. The positive lower bound makes the referee normalization nonzero. The none question is counted separately from all residues, including the zero question.",
+        "correspondence": {
+          "conclusion": "For each admissible dimension, IsGreatest asserts that one belongs to the set of attainable winning probabilities and every member of that set is at most one.",
+          "correspondence": "The two branches of Eq. (2) identify the excluded residue. Summing Eq. (7) over the winning answers and averaging as in Eq. (8) gives winProb after averaging over the shared seed. IsGreatest expresses the maximum of Eq. (8) at the value conjectured in Eq. (11).",
+          "definitions": "The residue ring, one-dit message, tagged question set, forbidden answer and weighted win probability are realized by ZMod, Option, label and winProb. The finite seed and all probability rows of the encodings and decodings form standard simplices.",
+          "hypotheses": "The dimension is a natural number at least five, which covers the corresponding integer range and ensures NeZero. The referee triple is uniform. The shared seed is independent of the triple and the encoding and decoding obey the information available to Alice and Bob.",
+          "reviewer": "site-review-YjCjYETSjyOFx74f9LWN0X2w3EYv9aaSNdv1c0fTfOY",
+          "scope": "This target concerns the standard Torpedo Game in all integer dimensions from five onward, including composite dimensions. The modified winning relation with an extra input in §V defines a separate question.",
+          "source_statement": "The conjecture in arXiv:2007.15643v2, §III.B.b, Eq. (11), states that the standard Torpedo Game has classical value one in every dimension at least five. Section V expressly restates the universal dimension range and refers back to Eq. (2)."
+        },
+        "dependencies": "The target uses Mathlib ZMod, finite sums, stdSimplex and IsGreatest. Its definitions are internal to the frozen file. The TrureTuring declaration supplies the proof through a separate pinned solution import.",
+        "domains": "The referee samples two elements of ZMod d and an element of Option (ZMod d). A message and a reply are each in ZMod d, and seed weights and conditional probabilities are real-valued.",
+        "evidence": {
+          "audit_sha256": "8cf70db00579fc74053859ff571c6d8d374552d416486d7d6d2d1cac6618efcc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "29c52883427ed9d000399eb329f8663c1224796657a932851f2a5b80fd7a5502"
+        },
+        "nonvacuity": "For every allowed dimension a one-element seed with mass one and constant deterministic encoding and decoding specifies an admissible strategy. The empty seed has no normalized distribution.",
+        "preparer": "site-publication-feddbf318d812c91d4e96989f8f11dca0c833c6f",
+        "reviewer": "site-review-YjCjYETSjyOFx74f9LWN0X2w3EYv9aaSNdv1c0fTfOY",
+        "source_sha256": "c94562401c6025a3f9b672d952b54e5ac2ee0ae125d4638cdf7a5148fb8277f8",
+        "target_digest": "c688e053f393dea6f05d5b594f043d3538e9318f2a9ede16c2b09e13d19d7486"
+      },
       "source": {
         "authors": [
           "Pierre-Emmanuel Emeriau",
@@ -36,7 +60,7 @@
         "revision": "feddbf318d812c91d4e96989f8f11dca0c833c6f",
         "sha256": "c94562401c6025a3f9b672d952b54e5ac2ee0ae125d4638cdf7a5148fb8277f8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c688e053f393dea6f05d5b594f043d3538e9318f2a9ede16c2b09e13d19d7486"
     }
   }
