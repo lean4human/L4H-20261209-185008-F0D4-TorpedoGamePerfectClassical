@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-185008-F0D4-TorpedoGamePerfectClassical",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the dimension-$d$ Torpedo Game, the referee chooses the triple $(x,z,q)$ uniformly from $\\mathbb{Z}_d^2\\times Q_d$, where $Q_d=\\{\\infty\\}\\cup\\mathbb{Z}_d$ and $\\infty$ is a separate symbol. Alice sees $(x,z)$ and sends one message $j\\in\\mathbb{Z}_d$. Bob sees $j$ and $q$ and returns $c\\in\\mathbb{Z}_d$. They win when $c\\ne L(q,x,z)$, where\n\n$$\nL(q,x,z)=\n\\begin{cases}\nx & q=\\infty,\\\\\nqx-z & q\\in\\mathbb{Z}_d.\n\\end{cases}\n$$\n\nFor a classical strategy with shared seed $\\lambda$ drawn from a distribution $\\mu$ on a finite set $\\Lambda$, write $E_\\lambda(j\\mid x,z)$ for the encoding probabilities and $D_\\lambda(c\\mid j,q)$ for the decoding probabilities. The winning probability is\n\n$$\nP_d(\\mu,E,D)=\\frac{1}{d^2(d+1)}\n\\sum_{x,z\\in\\mathbb{Z}_d}\\sum_{q\\in Q_d}\\sum_{\\lambda\\in\\Lambda}\\mu(\\lambda)\n\\sum_{j\\in\\mathbb{Z}_d}E_\\lambda(j\\mid x,z)\n\\sum_{\\substack{c\\in\\mathbb{Z}_d\\\\ c\\ne L(q,x,z)}}D_\\lambda(c\\mid j,q).\n$$\n\nLet $\\theta_d^{\\mathrm C}$ be the maximum winning probability over these strategies. The conjecture is\n\n$$\n\\theta_d^{\\mathrm C}=1 \\qquad\\text{for every integer }d\\ge5.\n$$",
+          "title": "The Torpedo Game conjecture on perfect classical strategies for all dimensions at least five",
+          "value": "The conjecture identifies a range of dimensions in which a single classical dit suffices to attain the highest possible winning probability in the Torpedo Game."
+        },
+        "zh": {
+          "statement": "在 $d$ 维鱼雷游戏中，裁判从 $\\mathbb{Z}_d^2\\times Q_d$ 均匀抽取三元组 $(x,z,q)$，其中 $Q_d=\\{\\infty\\}\\cup\\mathbb{Z}_d$，$\\infty$ 是一个额外符号。Alice 看到 $(x,z)$ 后发送一条取值为 $j\\in\\mathbb{Z}_d$ 的消息。Bob 看到 $j$ 和 $q$ 后给出回答 $c\\in\\mathbb{Z}_d$。当 $c\\ne L(q,x,z)$ 时两人获胜，其中\n\n$$\nL(q,x,z)=\n\\begin{cases}\nx & q=\\infty,\\\\\nqx-z & q\\in\\mathbb{Z}_d.\n\\end{cases}\n$$\n\n在经典策略中，共享随机变量 $\\lambda$ 按分布 $\\mu$ 从有限集合 $\\Lambda$ 中抽取。记 $E_\\lambda(j\\mid x,z)$ 为编码概率，$D_\\lambda(c\\mid j,q)$ 为解码概率。获胜概率为\n\n$$\nP_d(\\mu,E,D)=\\frac{1}{d^2(d+1)}\n\\sum_{x,z\\in\\mathbb{Z}_d}\\sum_{q\\in Q_d}\\sum_{\\lambda\\in\\Lambda}\\mu(\\lambda)\n\\sum_{j\\in\\mathbb{Z}_d}E_\\lambda(j\\mid x,z)\n\\sum_{\\substack{c\\in\\mathbb{Z}_d\\\\ c\\ne L(q,x,z)}}D_\\lambda(c\\mid j,q).\n$$\n\n令 $\\theta_d^{\\mathrm C}$ 为这类策略可达到的最大获胜概率。猜想断言\n\n$$\n\\theta_d^{\\mathrm C}=1 \\qquad(d\\in\\mathbb{N},\\ d\\ge5).\n$$",
+          "title": "鱼雷游戏猜想：维数至少为五时的完美经典策略",
+          "value": "该猜想确定了鱼雷游戏中一个维数范围，在此范围内只需传送一个经典 d 值符号即可达到理论上最高的获胜概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pierre-Emmanuel Emeriau",
+          "Mark Howard",
+          "Shane Mansfield"
+        ],
+        "locator": "§III.B.b, pp. 7–8, Conjecture, Eq. (11) on p. 8. The conjecture is restated in §V, p. 11.",
+        "path": "README.md",
+        "prior_credit": "Emeriau, Howard and Mansfield posed Eq. (11) in the cited preprint, reported perfect classical strategies for dimensions 5 through 23 and illustrated the dimension-five case in Fig. 9. TrureTuring subsequently formalized the full conjecture in D5.S3.Quantum.Information.TorpedoGamePerfectClassical.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "feddbf318d812c91d4e96989f8f11dca0c833c6f",
+        "sha256": "c94562401c6025a3f9b672d952b54e5ac2ee0ae125d4638cdf7a5148fb8277f8"
+      },
+      "state": "preparing",
+      "target_digest": "c688e053f393dea6f05d5b594f043d3538e9318f2a9ede16c2b09e13d19d7486"
+    }
+  }
 }
